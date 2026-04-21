@@ -1,17 +1,23 @@
 <?php
 function connectDTB()
 {
-    $servername = "localhost";
+    $host = "127.0.0.1"; // dùng IP thay vì localhost
+    $port = "3307";
     $username = "root";
-    $password = "";
+    $password = "120204";
+    $dbname = "shop";
 
     try {
-        $conn = new PDO("mysql:host=$servername;dbname=shop", $username, $password);
-        // set the PDO error mode to exception
-        $conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-        // echo "Connected successfully";
+        $dsn = "mysql:host=$host;port=$port;dbname=$dbname;charset=utf8mb4";
+
+        $conn = new PDO($dsn, $username, $password, [
+            PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
+            PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC
+        ]);
+
+        return $conn;
+
     } catch (PDOException $e) {
-        // echo "Connection failed: " . $e->getMessage();
+        die("Connection failed: " . $e->getMessage());
     }
-    return $conn;
 }
